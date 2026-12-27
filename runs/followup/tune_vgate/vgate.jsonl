@@ -1,0 +1,17 @@
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.12}, "strict": 0.6875, "landed": 0.7708333333333334, "time": 21.85808333333311}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18}, "strict": 0.6875, "landed": 0.875, "time": 18.364083333333472}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.24}, "strict": 0.6875, "landed": 0.875, "time": 17.347333333333157}
+{"kwargs": {"dv_n": 0.2, "dv_t": 0.12}, "strict": 0.625, "landed": 0.9375, "time": 15.768333333333219}
+{"kwargs": {"dv_n": 0.2, "dv_t": 0.18}, "strict": 0.625, "landed": 0.9375, "time": 12.044749999999482}
+{"kwargs": {"dv_n": 0.2, "dv_t": 0.24}, "strict": 0.6458333333333334, "landed": 0.9583333333333334, "time": 11.702249999999465}
+{"kwargs": {"dv_n": 0.3, "dv_t": 0.12}, "strict": 0.625, "landed": 0.9583333333333334, "time": 14.36883333333325}
+{"kwargs": {"dv_n": 0.3, "dv_t": 0.18}, "strict": 0.625, "landed": 0.9791666666666666, "time": 10.674583333332746}
+{"kwargs": {"dv_n": 0.3, "dv_t": 0.24}, "strict": 0.6458333333333334, "landed": 0.9791666666666666, "time": 9.954583333332705}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": true, "abort_factor": 1.5}, "strict": 0.5833333333333334, "landed": 0.75, "time": 22.776416666666687}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": true, "abort_factor": 2.5}, "strict": 0.7083333333333334, "landed": 0.9166666666666666, "time": 15.950166666666613}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 1.5}, "strict": 0.625, "landed": 0.75, "time": 23.245500000000064}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 2.5}, "strict": 0.7291666666666666, "landed": 0.9166666666666666, "time": 15.274666666666485}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 2.5, "deadline": false, "align": 0.15}, "strict": 0.7291666666666666, "landed": 0.9166666666666666, "time": 15.274666666666485}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 2.5, "deadline": false, "align": 0.25}, "strict": 0.7291666666666666, "landed": 0.9375, "time": 14.025333333333043}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 2.5, "deadline": true, "align": 0.15}, "strict": 0.7708333333333334, "landed": 0.9791666666666666, "time": 14.665916666666702}
+{"kwargs": {"dv_n": 0.1, "dv_t": 0.18, "use_tilt": false, "abort_factor": 2.5, "deadline": true, "align": 0.25}, "strict": 0.7083333333333334, "landed": 0.9791666666666666, "time": 13.624166666666554}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this code or these results."
+type: software
+title: "Relative velocity sets the touchdown window: Learning from descent outcomes to land a hybrid aerial underwater vehicle on a wave-disturbed deck"
+authors:
+  - {family-names: Dong, given-names: Haochen, affiliation: "Shanghai Jiao Tong University"}
+  - {family-names: Wang, given-names: Jiaqing, affiliation: "Shanghai Jiao Tong University"}
+  - {family-names: Shen, given-names: Zeliang, affiliation: "Shanghai Jiao Tong University"}
+  - {family-names: Hu, given-names: Ruixuan, affiliation: "Shanghai Jiao Tong University"}
+  - {family-names: Zhou, given-names: Hexiong, affiliation: "Shanghai Jiao Tong University"}
+  - {family-names: Zeng, given-names: Zheng, affiliation: "Shanghai Jiao Tong University"}
+version: 1.0.0
+date-released: 2026-12-28
+license: BSD-3-Clause
+repository-code: "https://github.com/panzerjagerWang/SALT-HAUV-Landing"
+url: "https://panzerjagerwang.github.io/SALT-HAUV-Landing/"

@@ -1,0 +1,25 @@
+{
+ "weights": {
+  "source": "runs/window/c_r0.pt",
+  "source_md5": "5ca54645a2c8b690c504baa3c3fe6eb3",
+  "window": 16,
+  "obs_dim": 29,
+  "hidden": 64,
+  "parameters": 29409
+ },
+ "data": "runs/commits/r0.npz",
+ "data_md5": "cf487c8b262cc3ef4246c709343da1f0",
+ "windows": 5922,
+ "torch": "2.11.0+cu128",
+ "numpy": "2.3.1",
+ "q_max_abs_diff": 1.7595662249458854e-07,
+ "q_mean_abs_diff": 2.9038915931298044e-08,
+ "logit_max_abs_diff": 9.417695068236753e-07,
+ "q_range": [
+  0.0028430193196982145,
+  0.9933388829231262
+ ],
+ "share_at_or_above_0p94": 0.28942924687605537,
+ "decisions_differing_at_0p94": 0,
+ "decisions_differing_at_0p7": 0
+}

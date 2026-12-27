@@ -1,0 +1,194 @@
+{
+ "name": "TOUCH v1",
+ "source": {
+  "weights": "runs/window/c_r0.pt",
+  "weights_md5": "5ca54645a2c8b690c504baa3c3fe6eb3",
+  "code": {
+   "window.py": "5798e37853cd510169ee6cacc22d4a51",
+   "env.py": "12d78843e50f85531c0048d14235d6c2",
+   "perception.py": "7c82a4485e1bf345f9f78765225a9738",
+   "baselines.py": "45a2e555f494a9947aea543096756f5a",
+   "vision.py": "9ad27b76bc8fa144f457a3e600a1bae6"
+  },
+  "task_config": {
+   "residual": true,
+   "base_lead": 0.6,
+   "residual_scale": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "timing": {
+  "physics_dt": 0.004,
+  "substeps": 10,
+  "control_hz": 25.0,
+  "time_limit": 40.0
+ },
+ "controller": {
+  "commit_threshold": 0.94,
+  "wave_off_threshold": 0.7,
+  "repeat": 5,
+  "window": 16,
+  "align": 0.2,
+  "patience": 20.0,
+  "relax_end": 36.0,
+  "wave_off_floor": 0.12,
+  "wave_off_time_limit": 30.0,
+  "foot_drop": 0.14
+ },
+ "prior": {
+  "base_lead": 0.6,
+  "base_kp": 1.2,
+  "base_descent": 0.2,
+  "base_fast": 0.0,
+  "flare_height": 0.15,
+  "flare_gain": 1.5,
+  "guard_clearance": 0.5,
+  "guard_gain": 2.0,
+  "foot_drop": 0.14,
+  "v_xy": 2.5,
+  "v_up": 1.5,
+  "v_down": 1.2,
+  "invalid_climb": 0.3,
+  "hold_steps": 5,
+  "yaw_gain": 2.8,
+  "residual_scale": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "forecast": {
+  "signals": 3,
+  "order": 14,
+  "history": 250,
+  "refit": 10,
+  "ridge": 0.001
+ },
+ "observer": {
+  "bearing_sigma": 0.0015,
+  "depth_coeff": 0.006,
+  "position_floor": 0.002,
+  "rotation_coeff": 0.006,
+  "rotation_floor": 0.002,
+  "single_tag_range": 1.6,
+  "single_tag_rotation": 0.12,
+  "latency_steps": 2,
+  "max_age": 0.5,
+  "accel_sigma": 2.5,
+  "tilt_accel_sigma": 3.0
+ },
+ "camera": {
+  "device": "/dev/video0",
+  "frame_width": 1856,
+  "frame_height": 800,
+  "fourcc": "MJPG",
+  "eye": "left",
+  "eye_columns": [
+   0,
+   928
+  ],
+  "rotate_180": true,
+  "width": 928,
+  "height": 800,
+  "model": "equidistant fisheye, r = f (theta + k1 theta^3)",
+  "f": 229.0,
+  "cx_raw": 442.5,
+  "cy_raw": 415.7,
+  "cx": 484.5,
+  "cy": 383.3,
+  "k1": 0.0,
+  "half_angle_deg": 110.0,
+  "fit_residual_px": 21.5,
+  "position_body_flu": [
+   0.233,
+   0.083,
+   -0.056
+  ],
+  "tilt_deg": 45.0,
+  "provenance": {
+   "measured": "frame size and rate; image-circle centre and radius of the left eye (2026-11-10, in air, rough: residual 21.5 px rms); f follows from the radius if the circle edge is the 110 degree half-angle",
+   "nominal": "lens model (equidistant, k1 = 0), dome distortion, mounting position and 45 degree tilt (CAD), which half of the side-by-side frame is the left eye",
+   "simulation": "the reported flights assume a checkerboard-calibrated camera (centre 1.5 px, f 0.5 %, k1 0.003, 1 sigma)"
+  }
+ },
+ "tags": {
+  "dictionary": "DICT_APRILTAG_36h11",
+  "pad_size": [
+   1.0,
+   1.0
+  ],
+  "layout": [
+   {
+    "id": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "size": 0.4
+   },
+   {
+    "id": 1,
+    "x": 0.36,
+    "y": 0.36,
+    "size": 0.14
+   },
+   {
+    "id": 2,
+    "x": 0.36,
+    "y": -0.36,
+    "size": 0.14
+   },
+   {
+    "id": 3,
+    "x": -0.36,
+    "y": -0.36,
+    "size": 0.14
+   },
+   {
+    "id": 4,
+    "x": -0.36,
+    "y": 0.36,
+    "size": 0.14
+   },
+   {
+    "id": 5,
+    "x": 0.36,
+    "y": 0.0,
+    "size": 0.14
+   },
+   {
+    "id": 6,
+    "x": 0.0,
+    "y": -0.36,
+    "size": 0.14
+   },
+   {
+    "id": 7,
+    "x": -0.36,
+    "y": 0.0,
+    "size": 0.14
+   },
+   {
+    "id": 8,
+    "x": 0.0,
+    "y": 0.36,
+    "size": 0.14
+   }
+  ],
+  "frame": "deck frame: x along the hull (its long axis), y to the left of +x, z up, origin at the pad centre; the top of each tag image points to +x and its left side to +y",
+  "estimator": {
+   "patch": 160,
+   "max_rms": 0.03
+  }
+ },
+ "touchdown_limits": {
+  "tilt_deg": 8.0,
+  "normal_speed": 0.45,
+  "planar_speed": 0.3
+ },
+ "simulation_only": {
+  "motor_cut": "rotors stop when 1 foot has been in contact for 0.02 s",
+  "own_state_rate_hz": 50.0
+ }
+}

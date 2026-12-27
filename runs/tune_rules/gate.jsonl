@@ -1,0 +1,17 @@
+{"kwargs": {"descent": 0.2, "lead": 0.3}, "strict": 0.4791666666666667, "landed": 0.9791666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.45}, "strict": 0.5833333333333334, "landed": 0.9583333333333334, "accident": 0.020833333333333332}
+{"kwargs": {"descent": 0.2, "lead": 0.6}, "strict": 0.625, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "lead": 0.3}, "strict": 0.4583333333333333, "landed": 0.9791666666666666, "accident": 0.020833333333333332}
+{"kwargs": {"descent": 0.3, "lead": 0.45}, "strict": 0.5, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "lead": 0.6}, "strict": 0.4583333333333333, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.4, "lead": 0.3}, "strict": 0.3541666666666667, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.4, "lead": 0.45}, "strict": 0.4583333333333333, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.4, "lead": 0.6}, "strict": 0.2708333333333333, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 4.0}, "strict": 0.625, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 6.0}, "strict": 0.625, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 2.5, "tilt_commit": 4.0}, "strict": 0.4791666666666667, "landed": 0.9791666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 2.5, "tilt_commit": 6.0}, "strict": 0.4166666666666667, "landed": 0.9791666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 4.0, "align": 0.15, "tilt_abort": 8.0}, "strict": 0.625, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 4.0, "align": 0.15, "tilt_abort": 12.0}, "strict": 0.5833333333333334, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 4.0, "align": 0.25, "tilt_abort": 8.0}, "strict": 0.5625, "landed": 1.0, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "lead": 0.6, "kp": 1.5, "tilt_commit": 4.0, "align": 0.25, "tilt_abort": 12.0}, "strict": 0.5416666666666666, "landed": 1.0, "accident": 0.0}

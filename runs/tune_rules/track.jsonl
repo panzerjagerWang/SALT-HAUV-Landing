@@ -1,0 +1,10 @@
+{"kwargs": {"descent": 0.2, "kp": 1.2}, "strict": 0.5, "landed": 0.7916666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.2, "kp": 2.0}, "strict": 0.4583333333333333, "landed": 0.8125, "accident": 0.020833333333333332}
+{"kwargs": {"descent": 0.3, "kp": 1.2}, "strict": 0.5, "landed": 0.9166666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "kp": 2.0}, "strict": 0.4583333333333333, "landed": 0.8958333333333334, "accident": 0.020833333333333332}
+{"kwargs": {"descent": 0.4, "kp": 1.2}, "strict": 0.4375, "landed": 0.9375, "accident": 0.0}
+{"kwargs": {"descent": 0.4, "kp": 2.0}, "strict": 0.4791666666666667, "landed": 0.9375, "accident": 0.020833333333333332}
+{"kwargs": {"descent": 0.3, "kp": 1.2, "align": 0.15, "kz": 1.5}, "strict": 0.5, "landed": 0.7083333333333334, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "kp": 1.2, "align": 0.15, "kz": 2.5}, "strict": 0.5416666666666666, "landed": 0.7083333333333334, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "kp": 1.2, "align": 0.25, "kz": 1.5}, "strict": 0.5208333333333334, "landed": 0.9791666666666666, "accident": 0.0}
+{"kwargs": {"descent": 0.3, "kp": 1.2, "align": 0.25, "kz": 2.5}, "strict": 0.4375, "landed": 0.9791666666666666, "accident": 0.0}

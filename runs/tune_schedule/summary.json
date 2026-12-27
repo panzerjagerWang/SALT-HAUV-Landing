@@ -1,0 +1,39 @@
+{
+ "S0": {
+  "strict": 172,
+  "n": 192,
+  "time_mean": 19.00010416666734,
+  "quick_after_24": 110,
+  "wave_offs": 137,
+  "by_level": {
+   "L1": 63,
+   "L2": 60,
+   "L3": 49
+  }
+ },
+ "S1": {
+  "strict": 172,
+  "n": 192,
+  "time_mean": 18.70685416666746,
+  "quick_after_24": 8,
+  "wave_offs": 41,
+  "by_level": {
+   "L1": 63,
+   "L2": 60,
+   "L3": 49
+  }
+ },
+ "S2": {
+  "strict": 169,
+  "n": 192,
+  "time_mean": 18.41412500000088,
+  "quick_after_24": 0,
+  "wave_offs": 15,
+  "by_level": {
+   "L1": 63,
+   "L2": 60,
+   "L3": 46
+  }
+ },
+ "chosen": "S2"
+}
