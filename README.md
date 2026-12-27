@@ -31,7 +31,7 @@ Success-Aware Landing Timing (SALT) decides when a hybrid aerial underwater vehi
 | `field/field_numbers.json` | Numbers of the pilot-flown lake trial |
 | `docs/` | Project page with the figures and the video |
 
-The [release](https://github.com/panzerjagerWang/SALT-HAUV-Landing/releases) holds the training flights of the critics and the recorded flights of the analysis along the descent.
+The [release](https://github.com/panzerjagerWang/SALT-HAUV-Landing/releases) holds the training flights of the critics, the 1400 recorded flights of the analysis along the descent and 300 flights with rendered camera frames.
 
 The names in `runs/test/`: `ours_s0` is SALT, `gate` the forecast tilt gate, `vgate` the velocity gate, `track` the tracking descent, `sac_*` the soft actor-critic baselines and `abl_*` the ablation variants. `abl_hold24` and `runs/hil_hold24/` hold the variant that ends the wave-off at 24.1 s. `L12` and `L3` are the disturbance levels.
 
@@ -45,6 +45,18 @@ python code/analysis/paired.py      # paired differences with bootstrap interval
 ```
 
 These three scripts need only the files of this repository. They rewrite `runs/report/`.
+
+The other analysis scripts need the archives of the release:
+
+```bash
+mkdir -p runs/descent/flights runs/training_flights runs/validity
+tar -xf descent_flights.tar -C runs/descent/flights       # 1400 flights with every step logged
+tar -xf training_flights.tar -C runs/training_flights     # training flights of the critics
+tar -xf camera_flights.tar -C runs/validity               # 300 flights with rendered camera frames in the loop
+python code/analysis/descent.py --fresh      # lag, forecast and touchdown windows
+python code/analysis/calibration.py          # bound on the success of a commit
+python code/analysis/critic_validity.py      # what the critic learned
+```
 
 ## Scope
 

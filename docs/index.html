@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Success-Aware Landing Timing (SALT) learns when a hybrid aerial underwater vehicle should touch down on a wave-disturbed deck from the outcomes of whole descents. Code, critics, flight results and video.">
+  <meta name="theme-color" content="#0a1f2c">
+  <meta property="og:title" content="Relative velocity sets the touchdown window">
+  <meta property="og:description" content="Learning from descent outcomes to land a hybrid aerial underwater vehicle on a wave-disturbed deck">
+  <meta property="og:image" content="https://panzerjagerwang.github.io/SALT-HAUV-Landing/assets/hero.jpg">
+  <link rel="canonical" href="https://panzerjagerwang.github.io/SALT-HAUV-Landing/">
+  <title>SALT · Landing on a wave-disturbed deck</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236fc7d6'/%3E%3Cpath d='M0 18h32v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%230b7285'/%3E%3Crect x='9' y='8' width='14' height='4' rx='2' fill='%23f2b705'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to content</a>
+  <header class="nav" id="top">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>SALT</a>
+    <nav aria-label="Sections">
+      <a href="#video">Video</a><a href="#method">Method</a><a href="#analysis">Analysis</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#lake">Lake</a><a href="#code">Code</a><a href="#cite">Cite</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark theme"><span aria-hidden="true"></span></button>
+  </header>
+
+  <section class="hero" style="background-image:url(assets/hero.jpg)">
+    <video class="hero-bg" muted loop playsinline preload="none" poster="assets/hero.jpg" data-autoplay aria-hidden="true"><source src="clips/hero.mp4" type="video/mp4"></video>
+    <div class="hero-shade"></div>
+    <div class="hero-inner wrap">
+      <p class="pill"><span></span>Success-Aware Landing Timing</p>
+      <h1>Relative velocity sets the <em>touchdown window</em></h1>
+      <p class="hero-lead">Learning from descent outcomes to land a hybrid aerial underwater vehicle on a wave-disturbed deck.</p>
+      <p class="authors"><span class="n"><b>Haochen Dong</b><sup>1,†</sup></span> <span>·</span> <span class="n"><b>Jiaqing Wang</b><sup>1,†</sup></span> <span>·</span> <span class="n"><b>Zeliang Shen</b><sup>2,†</sup></span> <span>·</span> <span class="n">Ruixuan Hu<sup>1</sup></span> <span>·</span> <span class="n">Hexiong Zhou<sup>1,*</sup></span> <span>·</span> <span class="n">Zheng Zeng<sup>1,3,*</sup></span></p>
+      <p class="affil"><sup>1</sup>State Key Laboratory of Submarine Geoscience, Key Laboratory of Polar Ecosystem and Climate Change (Ministry of Education), Shanghai Key Laboratory of Polar Life and Environment Sciences, and School of Oceanography, Shanghai Jiao Tong University, Shanghai 200240, China<br><sup>2</sup>Shanghai Jiao Tong University, Shanghai 200240, China<br><sup>3</sup>Observation and Research Station for Marine Risk and Hazard Management at Daya Bay, Ministry of Natural Resources, China<br><sup>†</sup>Equal contribution &nbsp;·&nbsp; <sup>*</sup>Corresponding authors</p>
+      <div class="actions">
+        <a class="btn solid" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Video</a>
+        <a class="btn" href="#results">Results</a>
+        <a class="btn" href="https://github.com/panzerjagerWang/SALT-HAUV-Landing">Code and flight results</a>
+        <a class="btn" href="#cite">BibTeX</a>
+      </div>
+    </div>
+    <span class="hero-tag">Path-traced replay of a logged flight · PX4 firmware in the loop</span>
+  </section>
+
+  <main>
+    <div class="wrap stats" aria-label="Study at a glance"><div class="stat"><strong>86<small>/100</small></strong><span>strict touchdowns of SALT with the PX4 firmware in the loop</span></div><div class="stat"><strong>72<small>/100</small></strong><span>velocity gate on the critic's main cue</span></div><div class="stat"><strong>68<small>/100</small></strong><span>gate on the forecast deck tilt</span></div><div class="stat"><strong>61<small>/100</small></strong><span>tracking descent</span></div><div class="stat"><strong>0.63<small> s</small></strong><span>horizontal lag of the autopilot's velocity loop</span></div><div class="stat"><strong>6000</strong><span>simulated descents that train the critic</span></div></div>
+
+    <section class="section wrap" id="abstract">
+      <div class="two">
+        <div>
+          <p class="kicker">Abstract</p>
+          <h2>The deck keeps moving while the vehicle is still catching up.</h2>
+        </div>
+        <div><p class="abstract">A small vessel in waves changes the velocity of its deck within a fraction of a wave period. A vehicle that lands by following the deck meets it with the part of that change its velocity loop has not yet followed, which a rule on the forecast deck tilt does not see. This paper proposes Success-Aware Landing Timing (SALT) for a hybrid aerial underwater vehicle (HAUV): a recurrent critic, trained on the outcomes of 6000 simulated descents, decides when to commit and when to wave off above a forecast tracking controller. The autopilot&#x27;s velocity loop lags its setpoint by 0.63 s horizontally, the deck forecast hands over 0.28 s of its 0.6 s lead, and the planar relative speed at the contact followed the deck&#x27;s change of velocity over the last 0.6 s (correlation 0.74). The critic leaned most on the forecast change of the deck velocity. A hand-written gate on that change matched SALT on 400 batch scenarios (319 against 311 strict touchdowns) in about 40% less time, while a gate on the forecast deck tilt reached 271. With the PX4 firmware on a flight controller in the loop on 100 scenarios up to sea state 3, SALT landed strictly in 86, the velocity gate in 72, the tilt gate in 68 and a tracking descent in 61. On a boundary element model of the hull the margins of SALT and the velocity gate over the tilt gate were smaller and not significant.</p>
+          <p class="scope"><b>Scope.</b> All success counts come from simulation, up to the PX4 firmware on a flight controller in the loop. A pilot flew the lake trial. SALT has not flown the vehicle yet.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="video">
+      <div class="head"><p class="kicker">Video</p><h2>The study in three minutes.</h2><p>The simulated scenes are path-traced from the logged poses of the vehicle and the vessel on the waves of the same scenario. The lake scenes show pilot-flown flights. The narration is synthetic speech.</p></div>
+      <div class="video-frame"><video controls playsinline preload="metadata" poster="assets/video_cover.jpg"><source src="videos/salt_video.mp4" type="video/mp4"><a href="videos/salt_video.mp4">Download the MP4.</a></video></div>
+    </section>
+
+    <section class="band" id="method"><div class="section wrap">
+      <div class="head"><p class="kicker">01 · Method</p><h2>Follow the deck. Learn only when to go.</h2><p>A forecast tracking controller follows the pad at a guard clearance of 0.5 m. SALT decides when the final descent starts and whether it continues.</p></div>
+      <figure class="fig wide"><a class="plate" href="assets/method.webp" target="_blank" rel="noopener"><img src="assets/method.webp" alt="Method figure with the forecast tracking controller, the critic and the commit and wave-off rule" loading="lazy" width="1572" height="833"></a><figcaption><b>SALT.</b> The observation window, the recurrent critic, and the commit and wave-off rule above the forecast tracking controller, with one logged flight.</figcaption></figure>
+      <div class="eqs">
+        <div class="eq"><h4>Learn</h4><p>6000 simulated descents start at random moments. A recurrent critic is fitted to their outcomes, strict touchdown or not, without bootstrapping.</p></div>
+        <div class="eq"><h4>Commit</h4><p>The descent starts when the vehicle is over the pad and the critic value reaches 0.94. After 20 s this threshold falls linearly and reaches zero at 36 s.</p></div>
+        <div class="eq"><h4>Wave off</h4><p>Until 30 s the vehicle climbs back when the value falls below 0.70 and the clearance is still above 0.12 m. Then it waits for the next window.</p></div>
+      </div>
+      <h3>One scenario, two decisions</h3>
+      <figure class="fig half"><a class="plate" href="assets/pair.webp" target="_blank" rel="noopener"><img src="assets/pair.webp" alt="Two flights of one scenario, by the tilt gate and by SALT" loading="lazy" width="1155" height="1238"></a><figcaption><b>One scenario at sea state 3 with the PX4 firmware in the loop.</b> The tilt gate touched down after 9.7 s with a planar speed of 0.37 m/s, above the limit of 0.30 m/s. SALT waited and touched down after 25.5 s at 0.18 m/s.</figcaption></figure>
+    </div></section>
+
+    <section class="section wrap" id="analysis">
+      <div class="head"><p class="kicker">02 · Analysis</p><h2>The lag of the follower becomes the speed at the contact.</h2><p>The autopilot follows velocity setpoints with a delay. The part of the deck's change of velocity that the vehicle has not yet followed is the relative velocity at the contact.</p></div>
+      <figure class="fig wide"><a class="plate" href="assets/analysis.webp" target="_blank" rel="noopener"><img src="assets/analysis.webp" alt="Five panels of the analysis along the descent" loading="lazy" width="1862" height="481"></a><figcaption><b>Along the descent.</b> (a) Phase delay of the velocity loop. (b) Forecast against realized change of the deck velocity. (c) Planar relative speed at the contact against the change of the deck velocity over the last 0.6 s. (d) Normal relative velocity against the normal acceleration of the deck. (e) Durations of open and closed touchdown windows.</figcaption></figure>
+      <div class="split even top"><div class="table-card tight"><div class="table-scroll"><table><caption>Why the vehicle is late</caption><thead><tr><th scope="col">Horizontal plane</th><th scope="col" class=num>Value</th></tr></thead><tbody><tr><th scope="row">Lag of the velocity loop</th><td class=num>0.63 s</td></tr><tr><th scope="row">Lead asked of the deck forecast</th><td class=num>0.60 s</td></tr><tr><th scope="row">Lead the forecast hands over</th><td class=num>0.28 s</td></tr><tr><th scope="row">Correlation of the planar speed at the contact with the deck's change of velocity over 0.6 s</th><td class=num>0.74</td></tr></tbody></table></div></div><div class="table-card tight"><div class="table-scroll"><table><caption>Share of flights above each limit</caption><thead><tr><th scope="col">200 flights at sea state 3</th><th scope="col" class=num>Normal speed</th><th scope="col" class=num>Planar speed</th><th scope="col" class=num>Tilt</th></tr></thead><tbody><tr><th scope="row">Random commit delay</th><td class=num>24.0%</td><td class=num>25.5%</td><td class=num>6.0%</td></tr><tr><th scope="row">Forecast tilt gate</th><td class=num>29.5%</td><td class=num>25.0%</td><td class=num>9.0%</td></tr><tr><th scope="row">SALT</th><td class=num>18.0%</td><td class=num>18.5%</td><td class=num>5.5%</td></tr></tbody></table></div></div></div>
+      <p class="note">A window with a small relative velocity lasted 0.6 s on average, and a descent takes 2.5 s. A commit therefore has to forecast the window at the contact.</p>
+    </section>
+
+    <section class="band" id="results"><div class="section wrap">
+      <div class="head"><p class="kicker">03 · Results</p><h2>PX4 firmware in the loop, 100 scenarios.</h2><p>A strict touchdown keeps the normal speed below 0.45 m/s, the planar speed below 0.30 m/s and the relative tilt below 8°, and the vehicle comes to rest on the pad.</p></div>
+      <div class="table-card "><div class="table-scroll"><table><caption>Strict touchdowns with the PX4 firmware on a Pixhawk 6C in the loop</caption><thead><tr><th scope="col">Method</th><th scope="col" class=num>Level 1</th><th scope="col" class=num>Level 2</th><th scope="col" class=num>Level 3</th><th scope="col" class=num>All</th><th scope="col" class=num>95% interval (%)</th><th scope="col" class=num>Median time, level 3 (s)</th><th scope="col" class=num>SALT won / lost</th></tr></thead><tbody><tr><th scope="row">SALT</th><td class=num>28/30</td><td class=num>28/30</td><td class=num>30/40</td><td class=num><b>86/100</b></td><td class=num>78–91</td><td class=num>28.4</td><td class=num>reference</td></tr><tr><th scope="row">Velocity gate</th><td class=num>24/30</td><td class=num>25/30</td><td class=num>23/40</td><td class=num><b>72/100</b></td><td class=num>63–80</td><td class=num>14.1</td><td class=num>20/6, p = 0.019</td></tr><tr><th scope="row">Forecast tilt gate</th><td class=num>26/30</td><td class=num>24/30</td><td class=num>18/40</td><td class=num><b>68/100</b></td><td class=num>58–76</td><td class=num>9.0</td><td class=num>23/5, p &lt; 0.001</td></tr><tr><th scope="row">Tracking descent</th><td class=num>23/30</td><td class=num>21/30</td><td class=num>17/40</td><td class=num><b>61/100</b></td><td class=num>51–70</td><td class=num>10.4</td><td class=num>31/6, p &lt; 0.001</td></tr></tbody></table></div><p class="table-note">Exact McNemar tests on the same scenarios with the Holm adjustment. Level 3 reaches the upper wave height of sea state 3. A variant of SALT that ends the wave-off at 24.1 s succeeded in 82 of the same 100 scenarios.</p></div>
+      <h3>The same scenario, four methods</h3>
+      <div class="clips two"><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/salt.jpg)"><video muted loop playsinline preload="none" poster="clips/salt.jpg" data-autoplay><source src="clips/salt.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>SALT.</b> Strict touchdown after 25.5 s, normal speed 0.16 m/s, planar speed 0.18 m/s, tilt 5.3°.</figcaption></figure><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/tilt.jpg)"><video muted loop playsinline preload="none" poster="clips/tilt.jpg" data-autoplay><source src="clips/tilt.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>Forecast tilt gate.</b> Touchdown above a limit after 9.7 s, normal speed 0.21 m/s, planar speed 0.37 m/s, tilt 4.1°.</figcaption></figure><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/velocity.jpg)"><video muted loop playsinline preload="none" poster="clips/velocity.jpg" data-autoplay><source src="clips/velocity.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>Velocity gate.</b> Strict touchdown after 12.0 s, normal speed 0.17 m/s, planar speed 0.17 m/s, tilt 1.2°.</figcaption></figure><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/track.jpg)"><video muted loop playsinline preload="none" poster="clips/track.jpg" data-autoplay><source src="clips/track.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>Tracking descent.</b> Touchdown above a limit after 12.2 s, normal speed 0.46 m/s, planar speed 0.13 m/s, tilt 0.6°.</figcaption></figure></div>
+      <h3>Batch simulation, 400 scenarios</h3>
+      <div class="table-card "><div class="table-scroll"><table><caption>Strict success rate on 100, 100 and 200 test scenarios</caption><thead><tr><th scope="col">Method</th><th scope="col" class=num>Level 1 (%)</th><th scope="col" class=num>Level 2 (%)</th><th scope="col" class=num>Level 3 (%)</th><th scope="col" class=num>All (%)</th><th scope="col" class=num>Time, level 3 (s)</th><th scope="col" class=num>SALT minus method (pp)</th><th scope="col" class=num>Adjusted p</th></tr></thead><tbody><tr><th scope="row">SALT</th><td class=num>94.0</td><td class=num>88.0</td><td class=num>64.5</td><td class=num><b>77.8</b></td><td class=num>27.5</td><td class=num>reference</td><td class=num></td></tr><tr><th scope="row">Velocity gate</th><td class=num>99.0</td><td class=num>90.0</td><td class=num>65.0</td><td class=num><b>79.8</b></td><td class=num>15.9</td><td class=num>−2.0 [−7.0, +3.0]</td><td class=num>1.00</td></tr><tr><th scope="row">Forecast tilt gate</th><td class=num>94.0</td><td class=num>75.0</td><td class=num>51.0</td><td class=num><b>67.8</b></td><td class=num>9.4</td><td class=num>+10.0 [+4.8, +15.5]</td><td class=num>0.003</td></tr><tr><th scope="row">Tracking descent</th><td class=num>82.0</td><td class=num>67.0</td><td class=num>37.5</td><td class=num><b>56.0</b></td><td class=num>14.6</td><td class=num>+21.8 [+16.2, +27.3]</td><td class=num>&lt; 0.001</td></tr><tr><th scope="row">SAC, mode only</th><td class=num>93.0</td><td class=num>74.0</td><td class=num>57.0</td><td class=num><b>70.2</b></td><td class=num>10.5</td><td class=num>+7.5 [+2.2, +12.8]</td><td class=num>0.039</td></tr><tr><th scope="row">SAC, mode and residual</th><td class=num>92.0</td><td class=num>80.0</td><td class=num>43.5</td><td class=num><b>64.8</b></td><td class=num>9.9</td><td class=num>+13.0 [+7.5, +18.5]</td><td class=num>&lt; 0.001</td></tr><tr><th scope="row">SAC, undiscounted, best of three seeds</th><td class=num>90.0</td><td class=num>91.0</td><td class=num>70.5</td><td class=num><b>80.5</b></td><td class=num>13.8</td><td class=num>−2.8 [−7.8, +2.0]</td><td class=num>1.00</td></tr></tbody></table></div><p class="table-note">Differences with 95% bootstrap intervals over scenarios. SAC: soft actor-critic.</p></div>
+      <p class="note">The critic leaned most on the forecast change of the deck velocity. A hand-written gate on this change reached the success rate of SALT in batch simulation in about 40% less landing time.</p>
+      <h3>What each part of SALT adds</h3>
+      <div class="table-card "><div class="table-scroll"><table><caption>Ablation on the same scenarios</caption><thead><tr><th scope="col">Method</th><th scope="col" class=num>Level 1 (%)</th><th scope="col" class=num>Level 2 (%)</th><th scope="col" class=num>Level 3 (%)</th><th scope="col" class=num>All (%)</th><th scope="col" class=num>Time, level 3 (s)</th><th scope="col" class=num>SALT minus method (pp)</th><th scope="col" class=num>Adjusted p</th></tr></thead><tbody><tr><th scope="row">SALT</th><td class=num>94.0</td><td class=num>88.0</td><td class=num>64.5</td><td class=num><b>77.8</b></td><td class=num>27.5</td><td class=num>reference</td><td class=num></td></tr><tr><th scope="row">Wave-off until 24.1 s</th><td class=num>93.0</td><td class=num>86.0</td><td class=num>60.5</td><td class=num><b>75.0</b></td><td class=num>25.9</td><td class=num>+2.8 [−0.5, +6.0]</td><td class=num>0.54</td></tr><tr><th scope="row">Without wave-off</th><td class=num>94.0</td><td class=num>84.0</td><td class=num>58.5</td><td class=num><b>73.8</b></td><td class=num>24.9</td><td class=num>+4.0 [+0.5, +7.5]</td><td class=num>0.16</td></tr><tr><th scope="row">Critic on one observation</th><td class=num>95.0</td><td class=num>88.0</td><td class=num>63.5</td><td class=num><b>77.5</b></td><td class=num>24.8</td><td class=num>+0.2 [−4.2, +4.8]</td><td class=num>1.00</td></tr><tr><th scope="row">Critic from 1500 flights</th><td class=num>98.0</td><td class=num>91.0</td><td class=num>60.5</td><td class=num><b>77.5</b></td><td class=num>27.6</td><td class=num>+0.2 [−4.0, +4.5]</td><td class=num>1.00</td></tr><tr><th scope="row">Bootstrapped wait value</th><td class=num>91.0</td><td class=num>70.0</td><td class=num>47.0</td><td class=num><b>63.7</b></td><td class=num>11.5</td><td class=num>+14.0 [+8.5, +19.5]</td><td class=num>&lt; 0.001</td></tr><tr><th scope="row">Random commit delay</th><td class=num>94.0</td><td class=num>79.0</td><td class=num>49.5</td><td class=num><b>68.0</b></td><td class=num>24.1</td><td class=num>+9.8 [+4.5, +15.2]</td><td class=num>0.003</td></tr><tr><th scope="row">Without critic</th><td class=num>89.0</td><td class=num>66.0</td><td class=num>28.5</td><td class=num><b>53.0</b></td><td class=num>6.8</td><td class=num>+24.8 [+19.2, +30.2]</td><td class=num>&lt; 0.001</td></tr></tbody></table></div></div>
+      <h3>What the critic learned</h3>
+      <div class="figs two"><figure class="fig "><a class="plate" href="assets/critic_speed.webp" target="_blank" rel="noopener"><img src="assets/critic_speed.webp" alt="Median touchdown speeds in five groups of critic values" loading="lazy" width="714" height="609"></a><figcaption>Median normal and planar speed at the touchdown in five groups of held-out commits, from the lowest to the highest critic value. The limits are dashed.</figcaption></figure><figure class="fig "><a class="plate" href="assets/critic_input.webp" target="_blank" rel="noopener"><img src="assets/critic_input.webp" alt="Drop of the area under the ROC curve for each observation group" loading="lazy" width="714" height="609"></a><figcaption>Drop of the area under the ROC curve when one group of observation entries is shuffled.</figcaption></figure></div>
+    </div></section>
+
+    <section class="section wrap" id="limits">
+      <div class="head"><p class="kicker">04 · Limits</p><h2>Where SALT ends.</h2></div>
+      <div class="limits">
+        <ul>
+          <li>SALT waits. Its median landing time at sea state 3 was 28.4 s with the firmware in the loop, against 9.0 s for the tilt gate.</li>
+          <li>On a boundary element model of the hull SALT succeeded in 131 of 200 scenarios at sea state 3 and the tilt gate in 113. After the Holm adjustment this difference was not significant, so the margin over a tilt rule depends on the vessel model.</li>
+          <li>The calibrated bound on the success of a commit held at levels 1 and 2 and failed at sea state 3.</li>
+          <li>The outcome of a single scenario varies between repeated flights. The rates are comparable, single flights are not.</li>
+          <li>The velocity gate was flown five weeks after the other methods on the same board.</li>
+          <li>The rendered camera frames show no glare, spray or water drops.</li>
+        </ul>
+      </div>
+      <h3>A flight that SALT lost</h3>
+      <div class="clips two"><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/lost.jpg)"><video muted loop playsinline preload="none" poster="clips/lost.jpg" data-autoplay><source src="clips/lost.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>SALT, not strict.</b> It waved off five times between 27 and 29 s. Touchdown above the limits after 32.0 s, normal speed 0.63 m/s, planar speed 0.45 m/s, tilt 9.4°.</figcaption></figure><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/second.jpg)"><video muted loop playsinline preload="none" poster="clips/second.jpg" data-autoplay><source src="clips/second.mp4" type="video/mp4"></video><span class="clip-tag">Path-traced replay · PX4 firmware in the loop</span></div><figcaption><b>SALT, a long wait.</b> Strict touchdown after 27.7 s, normal speed 0.35 m/s, planar speed 0.18 m/s, tilt 0.1°.</figcaption></figure></div>
+    </section>
+
+    <section class="band" id="lake"><div class="section wrap">
+      <div class="head"><p class="kicker">05 · Lake trial</p><h2>The vehicle in air, in water and on a floating board.</h2><p>A pilot flew these sequences on a lake without waves. They test the vehicle, its sensors and the contact with a floating board.</p></div>
+      <div class="clips two"><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/water.jpg)"><video muted loop playsinline preload="none" poster="clips/water.jpg" data-autoplay><source src="clips/water.mp4" type="video/mp4"></video><span class="clip-tag">Lake trial · pilot-flown</span></div><figcaption><b>Water entry.</b> The vehicle drops into the water with the throttle cut and takes off again from the surface.</figcaption></figure><figure class="fig clip"><div class="clip-box" style="aspect-ratio:16/9;background-image:url(clips/board.jpg)"><video muted loop playsinline preload="none" poster="clips/board.jpg" data-autoplay><source src="clips/board.mp4" type="video/mp4"></video><span class="clip-tag">Lake trial · pilot-flown</span></div><figcaption><b>Floating board.</b> The vehicle lands on a wooden board that a person at the shore holds with a pole.</figcaption></figure></div>
+    </div></section>
+
+    <section class="section wrap" id="code">
+      <div class="head"><p class="kicker">06 · Code and data</p><h2>One result line per flight.</h2><p>The repository holds the code of SALT and of the compared methods, the trained critics and the result of every test flight. The simulator NezhaSim2 is not part of it.</p></div>
+      <div class="split even top">
+        <div class="table-card tight"><div class="table-scroll"><table><thead><tr><th scope="col">Path</th><th scope="col">Content</th></tr></thead><tbody><tr><th scope="row"><code>code/hauvland</code></th><td>Environment, controllers, decision rule, baselines, replica of the PX4 cascade</td></tr><tr><th scope="row"><code>code/analysis</code></th><td>Tables, paired tests, analysis along the descent</td></tr><tr><th scope="row"><code>onboard</code></th><td>Controller and critic for the Jetson Orin NX</td></tr><tr><th scope="row"><code>runs/window</code></th><td>Trained critics</td></tr><tr><th scope="row"><code>runs/test</code>, <code>runs/followup</code></th><td>Batch simulation, one line per flight</td></tr><tr><th scope="row"><code>runs/hil_main</code></th><td>PX4 firmware in the loop, one line per flight</td></tr><tr><th scope="row"><a href='https://github.com/panzerjagerWang/SALT-HAUV-Landing/releases'>Release</a></th><td>Training flights, 1400 fully logged flights, 300 flights with camera frames</td></tr></tbody></table></div></div>
+        <div class="stack">
+          <pre class="code"><code>git clone https://github.com/panzerjagerWang/SALT-HAUV-Landing
+cd SALT-HAUV-Landing
+pip install -r requirements.txt
+python code/analysis/report.py     # tables, McNemar tests
+python code/analysis/followup.py   # velocity gate, vessel models
+python code/analysis/paired.py     # bootstrap intervals</code></pre>
+          <p class="scope"><b>No flight clearance.</b> Do not run the code on a vehicle without a safety pilot and an independent motor stop.</p>
+          <a class="btn solid dark" href="https://github.com/panzerjagerWang/SALT-HAUV-Landing">Open the repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cite"><div class="section wrap">
+      <div class="head"><p class="kicker">Citation</p><h2>BibTeX</h2></div>
+      <div class="bib"><button type="button" class="copy" data-copy="bibtex">Copy</button><pre id="bibtex"><code>@misc{dong2026salt,
+  title  = {Relative velocity sets the touchdown window: Learning from descent
+            outcomes to land a hybrid aerial underwater vehicle on a
+            wave-disturbed deck},
+  author = {Dong, Haochen and Wang, Jiaqing and Shen, Zeliang and Hu, Ruixuan
+            and Zhou, Hexiong and Zeng, Zheng},
+  year   = {2026},
+  url    = {https://panzerjagerwang.github.io/SALT-HAUV-Landing/}
+}</code></pre></div>
+    </div></section>
+  </main>
+
+  <footer class="footer"><div class="wrap">
+    <div><strong>SALT · Success-Aware Landing Timing</strong><p>School of Oceanography, Shanghai Jiao Tong University</p></div>
+    <div class="links"><a href="https://github.com/panzerjagerWang/SALT-HAUV-Landing">GitHub repository ↗</a><a href="#top">Back to top</a></div>
+  </div></footer>
+  <div class="tip" role="tooltip" hidden></div>
+  <script src="site.js" defer></script>
+</body>
+</html>
